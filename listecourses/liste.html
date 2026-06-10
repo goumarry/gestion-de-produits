@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma liste de course</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">🛒 Ma Boutique</div>
+      <div class="nav-links">
+        <a href="/index.html" class="nav-link">Produits disponibles</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <h2>Ma liste de course</h2>
+      </div>
+
+      <div class="liste-wrapper">
+        <table class="liste-table">
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>PU (€)</th>
+              <th>Quantité</th>
+              <th>Sous-total</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="liste-course-body"></tbody>
+        </table>
+
+        <div class="liste-footer">
+          <div class="total-box">
+            <span class="total-label">Total général :</span>
+            <span id="total-general" class="total-value">0.00 €</span>
+          </div>
+          <button id="vider-liste" class="btn btn-danger">🗑️ Vider la liste</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/liste.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produits disponibles</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-brand">🛒 Ma Boutique</div>
+      <div class="nav-links">
+        <a href="/liste.html" class="nav-link">Liste de course</a>
+      </div>
+    </nav>
+
+    <main class="container">
+      <div class="page-header">
+        <h1>Produits disponibles</h1>
+        <span id="compteur-produits" class="badge"></span>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-group">
+          <input
+            type="text"
+            id="recherche"
+            placeholder="🔍  Rechercher un produit..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="filter-group">
+          <select id="tri">
+            <option value="nom">Trier par nom</option>
+            <option value="prix">Trier par prix</option>
+          </select>
+        </div>
+        <button id="reset-filtres" class="btn btn-outline">Réinitialiser</button>
+      </div>
+
+      <ul id="liste-produits"></ul>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

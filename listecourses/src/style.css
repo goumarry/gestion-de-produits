@@ -1,0 +1,457 @@
+/* ── Variables ── */
+:root {
+  --brown-dark:   #3E1C00;
+  --brown-main:   #6B3A2A;
+  --brown-mid:    #9C5C3A;
+  --brown-light:  #C8956C;
+  --caramel:      #D4893A;
+  --cream:        #FDF6EC;
+  --parchment:    #F5E6CC;
+  --warm-white:   #FFFAF4;
+  --text-dark:    #2C1501;
+  --text-muted:   #7A5540;
+  --shadow:       0 4px 20px rgba(62, 28, 0, 0.12);
+  --radius:       14px;
+  --radius-sm:    8px;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at 10% 0%, rgba(200, 149, 108, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, rgba(107, 58, 42, 0.10) 0%, transparent 55%);
+}
+
+/* ── Navbar ── */
+.navbar {
+  background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-main) 100%);
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  box-shadow: 0 2px 16px rgba(62, 28, 0, 0.30);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--parchment);
+  letter-spacing: 0.03em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  color: var(--parchment);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  border: 1.5px solid rgba(253, 246, 236, 0.35);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+  background: rgba(253, 246, 236, 0.15);
+  border-color: rgba(253, 246, 236, 0.65);
+}
+
+/* ── Container ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+.badge {
+  background: linear-gradient(135deg, var(--caramel), var(--brown-mid));
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(212, 137, 58, 0.4);
+}
+
+/* ── Filters bar ── */
+.filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  background: var(--warm-white);
+  border: 1.5px solid var(--parchment);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.filter-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+input[type="text"],
+select {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 1.5px solid #DEC8A8;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--caramel);
+  box-shadow: 0 0 0 3px rgba(212, 137, 58, 0.18);
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B3A2A' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.2rem;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1.25rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--caramel), var(--brown-mid));
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(212, 137, 58, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brown-main);
+  border: 1.5px solid var(--brown-light);
+}
+.btn-outline:hover { background: var(--parchment); }
+
+.btn-danger {
+  background: linear-gradient(135deg, #c0392b, #922b21);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(192, 57, 43, 0.35);
+}
+
+/* ── Product list (index.html) ── */
+#liste-produits {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+#liste-produits li {
+  background: var(--warm-white);
+  border: 1.5px solid var(--parchment);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#liste-produits li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(62, 28, 0, 0.16);
+}
+
+.card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--brown-dark);
+  margin: 0;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.card-info .prix {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--caramel);
+  font-family: 'Playfair Display', serif;
+}
+
+.card-info .stock {
+  color: var(--text-muted);
+}
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-qty-input {
+  width: 60px;
+  padding: 0.45rem 0.55rem;
+  border: 1.5px solid #DEC8A8;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.card-qty-input:focus { border-color: var(--caramel); }
+
+.btn-ajouter {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.82rem;
+  background: linear-gradient(135deg, var(--caramel), var(--brown-mid));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-ajouter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(212, 137, 58, 0.4);
+}
+
+/* ── Shopping list (liste.html) ── */
+.liste-wrapper {
+  background: var(--warm-white);
+  border: 1.5px solid var(--parchment);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.liste-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.liste-table thead {
+  background: linear-gradient(135deg, var(--brown-dark) 0%, var(--brown-main) 100%);
+}
+
+.liste-table thead th {
+  color: var(--parchment);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+
+.liste-table tbody tr {
+  border-bottom: 1px solid var(--parchment);
+  transition: background 0.15s;
+}
+
+.liste-table tbody tr:hover {
+  background: rgba(245, 230, 204, 0.45);
+}
+
+.liste-table tbody td {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  vertical-align: middle;
+}
+
+.liste-table tbody td:first-child {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--brown-dark);
+}
+
+.td-sous-total {
+  font-weight: 600;
+  color: var(--caramel);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.97rem;
+}
+
+input[type="number"] {
+  width: 72px;
+  padding: 0.4rem 0.55rem;
+  border: 1.5px solid #DEC8A8;
+  border-radius: var(--radius-sm);
+  background: var(--cream);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus { border-color: var(--caramel); }
+
+.btn-suppr {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  background: transparent;
+  color: #c0392b;
+  border: 1.5px solid #c0392b;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-suppr:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 2.5rem;
+}
+
+/* ── Liste footer ── */
+.liste-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--parchment);
+  border-top: 1.5px solid #DEC8A8;
+}
+
+.total-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.total-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--brown-main);
+}
+
+.total-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brown-dark);
+}
+
+/* ── Toast notification ── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, var(--brown-dark), var(--brown-main));
+  color: var(--parchment);
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(62, 28, 0, 0.35);
+  z-index: 999;
+  animation: slideIn 0.3s ease, fadeOut 0.4s ease 2.4s forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(20px); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  .filters-bar { flex-direction: column; }
+  .filter-group { min-width: 100%; }
+  h1 { font-size: 1.6rem; }
+  .liste-table thead th { padding: 0.75rem; font-size: 0.82rem; }
+  .liste-table tbody td { padding: 0.65rem 0.75rem; font-size: 0.82rem; }
+}

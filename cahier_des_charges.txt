@@ -1,0 +1,118 @@
+Je veux faire un projet en JAVASCRIPT en utilisant Vite.js
+
+npm create vite@latest nom_du_projet --template vanilla
+
+VOici l'archi qu'il y aura :
+
+ listecourses/
+├── public/
+│   └── liste_produits_quotidien.json
+├── index.html               ← page des produits disponibles
+├── liste.html               ← page de la liste de course
+├── src/
+│   ├── main.js              ← script pour index.html
+│   └── liste.js             ← script pour liste.html
+├── package.json
+├── babel.config.js          ← script pour configurer babel (qui va servir à utilsier les import/export pour Jest)
+
+interface utilisateur
+
+Voici un jeu de données : 
+
+./liste_produits_quotidien.json
+
+## 📦 Fonctionnalités attendues
+
+- Afficher la liste des produits disponibles
+- Effectuer une recherche pour filtrer les résultats
+- Ajouter un produit à la liste de course (nom, quantité, prix unitaire)
+- Modifier la quantité d’un produit ajouté à la liste
+- Supprimer un produit de la liste
+- Afficher le total € de la liste de courses
+- Interface utilisateur simple et fonctionnelle (HTML/CSS/JS)
+
+Le code doit être séparé en fonctions réutilisables qui pourront être testées indépendamment les unes des autres.
+
+La structure HTML doit absolument comporter certaines balises qui seront testées lors de l’étape 3.
+
+## Produits disponibles
+
+### Éléments requis dans le HTML
+
+### 1. 🌐 Navigation
+
+- Une **navbar** doit être présente avec :
+    - Un lien `<a href="/liste.html">` contenant le texte **"Liste de course"**
+    - Ce lien permettra à Cypress de vérifier la **navigation entre pages**
+
+### 2. 🧾 Titre et compteur
+
+- Un élément `<h1>` avec le texte **"Produits disponibles"**
+- À côté du titre, un élément avec l’identifiant `#compteur-produits` doit afficher le **nombre de produits disponibles**
+
+### 3. 🔍 Barre de recherche
+
+- Un champ de saisie avec `id="recherche"`
+    - Ce champ permet de **filtrer dynamiquement** la liste des produits
+
+### 4. 🔽 Système de tri
+
+- Un `<select>` avec l’identifiant `#tri` contenant au moins deux options :
+    - `value="nom"` pour trier par nom
+    - `value="prix"` pour trier par prix
+
+### 5. ♻️ Bouton de réinitialisation
+
+- Un bouton avec l’identifiant `#reset-filtres` et le texte **"Réinitialiser"**
+
+### 6. 🧺 Liste des produits
+
+- Une balise `<ul id="liste-produits">` qui contient les cartes produits
+    - Chaque produit doit être rendu dans un `<li>` inséré dynamiquement
+    - Chaque carte doit contenir :
+        - Le **nom du produit** (`<h2 class="card-title">`)
+        - La **quantité en stock**
+        - Le **prix unitaire**
+        - Un **bouton** identifiable (via texte ou attribut `data-*`) permettant de **l’ajouter à la liste de courses**
+
+## Liste de courses
+
+
+### Éléments requis dans le HTML
+
+### 1. 🌐 Navigation
+
+- Une **navbar** doit inclure un lien `<a href="/index.html">` contenant le texte **"Produits disponibles"**
+    - Ce lien sera utilisé pour tester la **navigation retour**
+
+### 2. 📝 Titre de section
+
+- Un `<h2>` contenant le texte **"Ma liste de course"**
+    - Permet de vérifier que Cypress est bien sur la bonne page
+
+### 3. 📊 Tableau des produits
+
+- Une balise `<table>` contenant les informations suivantes :
+    - **Entête (`<thead>`)** avec 5 colonnes :
+        - Produit
+        - PU (€)
+        - Quantité
+        - Sous-total
+        - Action
+    - **Corps (`<tbody>`)** avec `id="liste-course-body"`
+        - Chaque ligne (`<tr>`) doit représenter un produit dans la liste
+        - Doit contenir :
+            - Le nom du produit
+            - Le prix unitaire
+            - Un champ `<input type="number">` pour modifier la quantité (avec un `data-index` ou `name` identifiable)
+            - Le sous-total calculé
+            - Un bouton `Supprimer` (idéalement avec `data-delete` ou un texte reconnaissable)
+
+### 4. 💰 Total général
+
+- Un élément avec l’identifiant `#total-general` qui affiche la **somme totale** de la liste
+
+### 5. ❌ Vider la liste
+
+- Un bouton avec `id="vider-liste"` permettant de **supprimer tous les éléments** de la liste
+    - Cypress pourra tester sa présence, son effet et son comportement après confirmation
