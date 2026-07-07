@@ -85,14 +85,12 @@ export function renderListe(liste) {
 }
 
 /* ── Init ── */
-function init() {
-  let liste = getListe();
-  renderListe(liste);
-
+export function ajouterEcouteurs(getListeRef, setListeRef) {
   document.getElementById('liste-course-body').addEventListener('input', e => {
     if (e.target.type !== 'number') return;
     const index = parseInt(e.target.dataset.index, 10);
-    liste = modifierQuantite(liste, index, e.target.value);
+    const liste = modifierQuantite(getListeRef(), index, e.target.value);
+    setListeRef(liste);
     saveListe(liste);
     renderListe(liste);
   });
@@ -101,17 +99,27 @@ function init() {
     const btn = e.target.closest('[data-delete]');
     if (!btn) return;
     const index = parseInt(btn.dataset.delete, 10);
-    liste = supprimerItem(liste, index);
+    const liste = supprimerItem(getListeRef(), index);
+    setListeRef(liste);
     saveListe(liste);
     renderListe(liste);
   });
 
   document.getElementById('vider-liste').addEventListener('click', () => {
     if (!confirm('Voulez-vous vraiment vider toute la liste de courses ?')) return;
-    liste = viderListe();
+    const liste = viderListe();
+    setListeRef(liste);
     saveListe(liste);
     renderListe(liste);
   });
 }
 
-init();
+export function initListe() {
+  let liste = getListe();
+  renderListe(liste);
+  ajouterEcouteurs(() => liste, value => { liste = value; });
+}
+
+if (typeof process === 'undefined' || process.env.NODE_ENV !== 'test') {
+  initListe();
+}

@@ -44,6 +44,8 @@ export function ajouterALaListe(liste, produit, quantite) {
 }
 
 /* ── Render ── */
+export const afficherProduits = renderProduits;
+
 export function renderProduits(liste) {
   const ul = document.getElementById('liste-produits');
   const compteur = document.getElementById('compteur-produits');
@@ -97,18 +99,26 @@ function showToast(message) {
 }
 
 /* ── UI update ── */
-function refresh() {
+export function refresh() {
   const filtered = filtrerProduits(produits, recherche);
   const sorted = trierProduits(filtered, tri);
   renderProduits(sorted);
 }
 
-/* ── Init ── */
-async function init() {
-  const res = await fetch('/liste_produits_quotidien.json');
-  produits = await res.json();
-  refresh();
+export function setProduits(data) {
+  produits = data;
+}
 
+export function setRecherche(terme) {
+  recherche = terme;
+}
+
+export function setTri(critere) {
+  tri = critere;
+}
+
+/* ── Event listeners ── */
+export function ajouterEcouteurs() {
   document.getElementById('recherche').addEventListener('input', e => {
     recherche = e.target.value;
     refresh();
@@ -144,4 +154,22 @@ async function init() {
   });
 }
 
-init();
+/* ── Init ── */
+export async function init() {
+  const res = await fetch('/liste_produits_quotidien.json');
+  produits = await res.json();
+  refresh();
+  ajouterEcouteurs();
+}
+
+export function initAvecProduits(data) {
+  produits = data;
+  recherche = '';
+  tri = 'nom';
+  refresh();
+  ajouterEcouteurs();
+}
+
+if (typeof process === 'undefined' || process.env.NODE_ENV !== 'test') {
+  init();
+}
